@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mark Skepticism Filter | WallStJobs</title>
+  <style>
+    :root {
+      --bg: #05070b;
+      --panel: #0d1117;
+      --panel-2: #111827;
+      --line: rgba(255,255,255,0.1);
+      --line-strong: rgba(255,255,255,0.18);
+      --text: #f8fafc;
+      --muted: #9fb0c3;
+      --blue: #2a7fff;
+      --blue-soft: rgba(42,127,255,0.18);
+      --white-soft: rgba(255,255,255,0.06);
+      --success: #76f6b3;
+      --warn: #ffd166;
+      --danger: #ff7b7b;
+      --shadow: 0 20px 60px rgba(0,0,0,0.45);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(42,127,255,0.2), transparent 30%),
+        radial-gradient(circle at top right, rgba(255,255,255,0.08), transparent 24%),
+        linear-gradient(180deg, #04060a 0%, #090d14 40%, #05070b 100%);
+      min-height: 100vh;
+      padding: 28px;
+      overflow-x: hidden;
+    }
+
+    .shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+    }
+
+    .brand img {
+      height: 30px;
+      width: auto;
+      display: block;
+      filter: drop-shadow(0 0 14px rgba(42,127,255,0.18));
+      background: transparent;
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-kicker {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .release-pill {
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-main {
+      padding: 28px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      border: 1px solid rgba(42,127,255,0.32);
+      color: #d9e8ff;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 4vw, 4.3rem);
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      max-width: 11ch;
+    }
+
+    .subhead {
+      margin: 18px 0 0;
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 52ch;
+      line-height: 1.55;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .mini {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.03);
+      min-height: 110px;
+    }
+
+    .mini-label {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .mini-value {
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .hero-side {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .announcement {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(42,127,255,0.1);
+      border: 1px solid rgba(42,127,255,0.24);
+      color: #dbe8ff;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .status-stack {
+      display: grid;
+      gap: 12px;
+    }
+
+    .status-card {
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .status-card strong {
+      display: block;
+      margin-top: 6px;
+      font-size: 18px;
+    }
+
+    .workbench {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .left-col, .right-col {
+      display: grid;
+      gap: 20px;
+    }
+
+    .section-head {
+      padding: 20px 22px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .content {
+      padding: 18px 22px 22px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 180px;
+      resize: vertical;
+      border: 1px solid var(--line-strong);
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+      border-radius: 18px;
+      padding: 18px;
+      font: inherit;
+      line-height: 1.6;
+      outline: none;
+      transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+
+    textarea:focus {
+      border-color: rgba(42,127,255,0.55);
+      box-shadow: 0 0 0 4px rgba(42,127,255,0.12);
+      transform: translateY(-1px);
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    button {
+      appearance: none;
+      border: 0;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+    }
+
+    button:hover { transform: translateY(-1px); }
+    button:active { transform: translateY(0); }
+
+    .primary {
+      background: linear-gradient(180deg, #4695ff, #2a7fff);
+      color: white;
+      box-shadow: 0 14px 28px rgba(42,127,255,0.28);
+    }
+
+    .secondary {
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px dashed var(--line-strong);
+    }
+
+    .sample-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .sample {
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.02);
+      color: var(--muted);
+      cursor: pointer;
+      transition: border-color .18s ease, background .18s ease, color .18s ease;
+      text-align: left;
+    }
+
+    .sample:hover {
+      border-color: rgba(42,127,255,0.4);
+      background: rgba(42,127,255,0.08);
+      color: var(--text);
+    }
+
+    .progress-wrap {
+      display: none;
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(42,127,255,0.26);
+      background: rgba(42,127,255,0.08);
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      color: #d6e6ff;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .progress-bar {
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2a7fff, #65a9ff 60%, #ffffff 100%);
+      transition: width .28s ease;
+      position: relative;
+    }
+
+    .progress-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+      animation: shimmer 1.2s linear infinite;
+    }
+
+    @keyframes shimmer {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(120%); }
+    }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .decision-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .decision-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .severity-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+    }
+
+    .diag-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .diag-label {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .diag-text {
+      font-size: 15px;
+      line-height: 1.5;
+      color: #dce6f5;
+      font-weight: 600;
+    }
+
+    .tool-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .meta-chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+    }
+
+    .copy-btn {
+      margin-top: 14px;
+      width: 100%;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .result-card {
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+      min-height: 132px;
+    }
+
+    .result-card .label {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .result-card .value {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .quote-box {
+      padding: 22px;
+      border-radius: 18px;
+      border: 1px solid rgba(42,127,255,0.24);
+      background: linear-gradient(180deg, rgba(42,127,255,0.11), rgba(255,255,255,0.03));
+      margin-top: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quote-box::before {
+      content: "\201C";
+      position: absolute;
+      top: 8px;
+      left: 16px;
+      font-size: 60px;
+      line-height: 1;
+      color: rgba(255,255,255,0.08);
+      font-weight: 700;
+    }
+
+    .quote-title {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #d7e6ff;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .quote-text {
+      font-size: 26px;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      position: relative;
+      z-index: 1;
+    }
+
+    .meter-card {
+      padding: 20px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .score-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .score-value {
+      font-size: 52px;
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      line-height: 1;
+    }
+
+    .score-sub {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .meter {
+      height: 16px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.06);
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #76f6b3 0%, #ffd166 50%, #ff7b7b 100%);
+      transition: width .45s ease;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+    }
+
+    .easter {
+      display: none;
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid rgba(118,246,179,0.28);
+      background: rgba(118,246,179,0.08);
+      color: #dbffef;
+      line-height: 1.5;
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .confetti {
+      position: fixed;
+      top: -12px;
+      width: 10px;
+      height: 18px;
+      border-radius: 4px;
+      opacity: 0.9;
+      z-index: 999;
+      animation: fall linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translate3d(var(--xShift), 110vh, 0) rotate(720deg);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 1080px) {
+      .hero,
+      .workbench {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      body { padding: 16px; }
+      .topbar { flex-direction: column; align-items: stretch; }
+      .cards,
+      .hero-grid { grid-template-columns: 1fr; }
+      .score-value { font-size: 42px; }
+      .quote-text { font-size: 22px; }
+      .button-row { flex-direction: column; }
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <div class="brand">
+        <img src="logo.svg" alt="WallStJobs logo" />
+        <div class="brand-copy">
+          <div class="brand-kicker">Internal tool rollout</div>
+          <div class="brand-title">Birthday release build for Mark</div>
+        </div>
+      </div>
+      <div class="release-pill">Version 1.0, skepticism-enhanced</div>
+    </div>
+
+    <section class="hero">
+      <div class="panel hero-main">
+        <div class="eyebrow">In honor of Mark’s birthday</div>
+        <h1>The Mark Skepticism Filter™</h1>
+        <p class="subhead">Submit an idea, send it through Mark’s signature blend of skepticism, low energy, and constructive doubt, then receive an immediate internal assessment from the newest WallStJobs launch.</p>
+        <div class="hero-grid">
+          <div class="mini">
+            <div class="mini-label">Primary function</div>
+            <div class="mini-value">Questions everything before anyone gets too excited</div>
+          </div>
+          <div class="mini">
+            <div class="mini-label">Built from</div>
+            <div class="mini-value">Years of complaints, caution, and surprisingly solid judgment</div>
+          </div>
+          <div class="mini">
+            <div class="mini-label">Release status</div>
+            <div class="mini-value">Live, stable, and unimpressed</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="panel hero-side">
+        <div class="announcement">
+          WallStJobs is proud to release a new internal decision-making tool inspired by Mark’s unique ability to spot the downside, lower the enthusiasm level, and still help keep things grounded.
+        </div>
+        <div class="status-stack">
+          <div class="status-card">
+            <div class="mini-label">Current mood reading</div>
+            <strong id="moodReadout">Moderately skeptical</strong>
+          </div>
+          <div class="status-card">
+            <div class="mini-label">System warning</div>
+            <strong id="warningReadout">Optimism above approved range</strong>
+          </div>
+          <div class="status-card">
+            <div class="mini-label">Birthday note</div>
+            <strong>Despite ongoing concerns, Mark has been renewed for another year</strong>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="workbench">
+      <div class="left-col">
+        <div class="panel">
+          <div class="section-head">
+            <div>
+              <h2>Run an idea through the filter</h2>
+              <p>Type any office idea, client plan, big announcement, or suspiciously optimistic sentence.</p>
+            </div>
+          </div>
+          <div class="content">
+            <textarea id="ideaInput" placeholder="Example: Let’s launch a bunch of new postings today, increase the budget, and assume every client replies quickly because this should be easy."></textarea>
+            <div class="button-row">
+              <button class="primary" id="runBtn">Run Through Mark’s Filter</button>
+              <button class="secondary" id="birthdayBtn">Birthday Mode</button>
+              <button class="ghost" id="resetBtn">Reset</button>
+            </div>
+
+            <div class="progress-wrap" id="progressWrap">
+              <div class="progress-label">
+                <span id="progressText">Applying skepticism framework...</span>
+                <span id="progressPercent">0%</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+            </div>
+
+            <div class="sample-grid">
+              <button class="sample" data-sample="Let’s launch 12 new postings today, raise the budget, and assume all the candidates respond immediately.">Load sample: Big posting push</button>
+              <button class="sample" data-sample="This client will definitely sign right away and no one should have any questions.">Load sample: Overconfident client plan</button>
+              <button class="sample" data-sample="We can probably finish all of this by today if everyone just moves fast.">Load sample: Aggressive timeline</button>
+              <button class="sample" data-sample="Let’s test one small version first, then decide if it makes sense to expand.">Load sample: Rarely sensible idea</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="section-head">
+            <div>
+              <h2>System notes</h2>
+              <p>The filter checks for unrealistic timelines, unsupported confidence, extra work, and excessive enthusiasm.</p>
+            </div>
+          </div>
+          <div class="content">
+            <div class="tag-list">
+              <div class="tag">Instant doubt detection</div>
+              <div class="tag">Timeline skepticism</div>
+              <div class="tag">Budget side-eye</div>
+              <div class="tag">Client objection prediction</div>
+              <div class="tag">Overconfidence suppression</div>
+              <div class="tag">Birthday-grade sarcasm</div>
+            </div>
+            <div class="footer-note">Tip: this is funniest when you type something a little too ambitious, a little too confident, or clearly destined to create more work.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="right-col">
+        <div class="panel">
+          <div class="section-head">
+            <div>
+              <h2>Assessment results</h2>
+              <p>Real-time output from the WallStJobs internal release.</p>
+            </div>
+            <div class="decision-row">
+              <div class="decision-pill" id="decisionPill">Awaiting input</div>
+              <div class="severity-pill" id="severityPill">Severity: Pending</div>
+            </div>
+          </div>
+          <div class="content">
+            <div class="meter-card">
+              <div class="score-row">
+                <div>
+                  <div class="mini-label">Skepticism score</div>
+                  <div class="score-value" id="scoreValue">0%</div>
+                </div>
+                <div class="score-sub" id="scoreSub">No analysis yet</div>
+              </div>
+              <div class="meter">
+                <div class="meter-fill" id="meterFill"></div>
+              </div>
+            </div>
+
+            <div class="quote-box">
+              <div class="quote-title">Likely Mark response</div>
+              <div class="quote-text" id="markResponse">Type an idea to begin analysis.</div>
+            </div>
+
+            <div class="diag-box">
+              <div class="diag-label">Diagnosis summary</div>
+              <div class="diag-text" id="diagnosisSummary">No active diagnosis. Waiting for a suspiciously confident idea.</div>
+              <div class="tool-meta">
+                <div class="meta-chip" id="analysisId">Analysis ID: Pending</div>
+                <div class="meta-chip" id="engineStatus">Engine Status: Idle</div>
+                <div class="meta-chip" id="modelStatus">Complaint Model: Stable</div>
+              </div>
+            </div>
+
+            <div class="cards" style="margin-top:14px;">
+              <div class="result-card">
+                <div class="label">Primary concern</div>
+                <div class="value" id="primaryConcern">Pending</div>
+              </div>
+              <div class="result-card">
+                <div class="label">Complaint category</div>
+                <div class="value" id="complaintCategory">Pending</div>
+              </div>
+              <div class="result-card">
+                <div class="label">Energy level</div>
+                <div class="value" id="energyLevel">Pending</div>
+              </div>
+              <div class="result-card">
+                <div class="label">Recommended action</div>
+                <div class="value" id="recommendation">Pending</div>
+              </div>
+              <div class="result-card">
+                <div class="label">Risk forecast</div>
+                <div class="value" id="riskForecast">Pending</div>
+              </div>
+              <div class="result-card">
+                <div class="label">Executive notes</div>
+                <div class="value" id="systemNotes">Pending</div>
+              </div>
+            </div>
+
+            <button class="secondary copy-btn" id="copyBtn">Copy Mark's Assessment</button>
+
+            <div class="easter" id="easterEgg">
+              <strong>Unexpected event detected:</strong> The filter found a surprisingly reasonable idea. This outcome is rare and mildly concerning.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const els = {
+      ideaInput: document.getElementById('ideaInput'),
+      runBtn: document.getElementById('runBtn'),
+      birthdayBtn: document.getElementById('birthdayBtn'),
+      resetBtn: document.getElementById('resetBtn'),
+      progressWrap: document.getElementById('progressWrap'),
+      progressText: document.getElementById('progressText'),
+      progressPercent: document.getElementById('progressPercent'),
+      progressFill: document.getElementById('progressFill'),
+      scoreValue: document.getElementById('scoreValue'),
+      scoreSub: document.getElementById('scoreSub'),
+      meterFill: document.getElementById('meterFill'),
+      markResponse: document.getElementById('markResponse'),
+      primaryConcern: document.getElementById('primaryConcern'),
+      complaintCategory: document.getElementById('complaintCategory'),
+      energyLevel: document.getElementById('energyLevel'),
+      recommendation: document.getElementById('recommendation'),
+      riskForecast: document.getElementById('riskForecast'),
+      systemNotes: document.getElementById('systemNotes'),
+      decisionPill: document.getElementById('decisionPill'),
+      severityPill: document.getElementById('severityPill'),
+      diagnosisSummary: document.getElementById('diagnosisSummary'),
+      analysisId: document.getElementById('analysisId'),
+      engineStatus: document.getElementById('engineStatus'),
+      modelStatus: document.getElementById('modelStatus'),
+      copyBtn: document.getElementById('copyBtn'),
+      easterEgg: document.getElementById('easterEgg'),
+      moodReadout: document.getElementById('moodReadout'),
+      warningReadout: document.getElementById('warningReadout')
+    };
+
+    const lines = {
+      responses: [
+        "I don’t know man… that already sounds stupid.",
+        "Yeah alright but who’s actually doing all that?",
+        "This is gonna turn into a whole thing, watch.",
+        "That sounds good for about five minutes.",
+        "I mean maybe… but I doubt it.",
+        "Someone definitely said 'this should be easy' and that’s the problem.",
+        "Yeah I’m not convinced.",
+        "That’s optimistic. Very optimistic.",
+        "Alright but explain to me how that actually works.",
+        "This feels like extra work pretending to be a good idea.",
+        "Right… and then what happens?",
+        "You want that done when?",
+        "I already see three problems with that.",
+        "I don’t love it.",
+        "Yeah no… that’s not happening like you think.",
+        "This sounds simple only because no one’s done it yet.",
+        "That’s gonna blow up later, guaranteed.",
+        "Alright but who thought this through?",
+        "I mean you could try it… I wouldn’t.",
+        "This feels like something that turns into a Slack thread.",
+        "If this involves Slice and urgency, I already know this becomes a whole thing.",
+        "Slice is gonna want numbers immediately.",
+        "This sounds like something Rob would ask about in five minutes.",
+        "Christine’s gonna ask how that actually works.",
+        "This is gonna turn into sourcing resumes for three days."
+      ],
+      concerns: [
+        "Timeline makes absolutely no sense",
+        "Way too much optimism for the work involved",
+        "Client expectations being wildly underestimated",
+        "Someone assumed this would be easy",
+        "Execution plan feels imaginary",
+        "Too many steps nobody thought through",
+        "Depends on everything going perfectly",
+        "Budget probably doesn’t match the idea",
+        "Everyone assuming someone else will do the annoying part",
+        "This turns into three extra problems immediately"
+      ],
+      categories: [
+        'Aggressive optimism',
+        'Premature confidence',
+        'Potential overwork event',
+        'Client reply fantasy',
+        'Budget side-eye',
+        'Timeline disbelief',
+        'Needlessly ambitious rollout',
+        'General avoidable chaos',
+        'Long Island negativity spike',
+        'Stupid-on-paper alert'
+      ],
+      energy: [
+        'Low but alert',
+        'Mildly concerned',
+        'Flat, skeptical, and monitoring',
+        'Quietly negative',
+        'Unimpressed but engaged',
+        'Concerned with limited enthusiasm',
+        'Running on doubt and coffee',
+        'Lackluster, but not wrong'
+      ],
+      actions: [
+        "Start smaller before this becomes a mess.",
+        "Have someone walk through how this actually works.",
+        "Reduce expectations by about 40%.",
+        "Test it before acting like it’s a sure thing.",
+        "Slow down and figure out the real steps.",
+        "Let’s see if this even works first.",
+        "Maybe try not doing all of that at once.",
+        "Run a smaller version so it doesn’t explode.",
+        "Get actual numbers before committing.",
+        "Someone needs to sanity check this."
+      ],
+      forecasts: [
+        "Projected to become a problem by step three",
+        "Will sound good until implementation starts",
+        "Early excitement followed by confusion expected",
+        "High chance someone asks the obvious question",
+        "Confidence likely drops after launch",
+        "Looks simple now, won’t feel simple later",
+        "Risk of turning into extra work for everyone",
+        "Expected outcome: more meetings",
+        "Future 'I told you so' probability: high",
+        "Strong potential for avoidable chaos"
+      ],
+      notes: [
+        "This idea survived initial skepticism, barely.",
+        "Mark remains unconvinced but willing to observe.",
+        "Confidence level currently higher than comfort level.",
+        "Further explanation required before approval.",
+        "Energy level: cautious annoyance.",
+        "Proceeding with visible skepticism.",
+        "System predicts follow-up complaints.",
+        "Initial reaction: doubtful.",
+        "Mark will revisit this when it inevitably comes up again.",
+        "Mark response probability: 'I told you so.'"
+      ],
+      progress: [
+        'Detecting unrealistic confidence...',
+        'Lowering expectations...',
+        'Checking for hidden extra work...',
+        'Simulating Mark’s first reaction...',
+        'Applying business-development pessimism...',
+        'Finalizing complaint forecast...'
+      ],
+      birthdayProgress: [
+        'Enabling birthday mode...',
+        'Reducing positivity to a safe level...',
+        'Checking whether this is still stupid...',
+        'Adding ceremonial skepticism...',
+        'Preparing birthday-grade analysis...'
+      ],
+      birthdayResponses: [
+        "Look, it’s my birthday. I’m still not convinced this is a good idea.",
+        "I mean it’s my birthday, so I’ll complain slightly less about this.",
+        "Fine. It’s my birthday. I’ll allow it… cautiously.",
+        "Even on my birthday I’m not sure this makes sense.",
+        "This still sounds like extra work, birthday or not.",
+        "I’m trying to be positive today. It’s not easy.",
+        "I guess because it’s my birthday we can pretend this might work.",
+        "Alright fine. Birthday exception. But I’m watching this one.",
+        "You’re lucky it’s my birthday.",
+        "I’m officially reviewing this with slightly less negativity today.",
+        "It’s my birthday and somehow this still sounds like more work.",
+        "I’d complain more but technically it’s my birthday.",
+        "This idea is still questionable, birthday or not.",
+        "If this turns into a whole thing I’m blaming it on birthday mode.",
+        "I’m giving this about 10% more optimism because it’s my birthday."
+      ]
+    };
+
+    const triggerResponses = {
+      easy: {
+        response: "Whenever someone says it’s easy, that’s when it becomes stupid.",
+        concern: "Someone assumed this would be easy",
+        category: "False simplicity event",
+        diagnosis: "Primary issue detected: the plan is being sold as simple before anybody has touched the annoying part."
+      },
+      budget: {
+        response: "Yeah alright, let’s see the budget first.",
+        concern: "Budget probably doesn’t match the idea",
+        category: "Budget side-eye",
+        diagnosis: "Primary issue detected: spending assumptions are doing a lot of heavy lifting here."
+      },
+      client: {
+        response: "Clients always sound easy until you actually need something from them.",
+        concern: "Client expectations being wildly underestimated",
+        category: "Client reply fantasy",
+        diagnosis: "Primary issue detected: this plan depends on the client acting normal, which is already risky."
+      },
+      today: {
+        response: "You want that done today? Yeah alright… good luck with that.",
+        concern: "Timeline makes absolutely no sense",
+        category: "Timeline disbelief",
+        diagnosis: "Primary issue detected: the deadline was picked with optimism instead of reality."
+      },
+      slice: {
+        response: "If this involves Slice and urgency, I already know this becomes a whole thing.",
+        concern: "Slice-related follow-up chaos likely",
+        category: "Needlessly ambitious rollout",
+        diagnosis: "Primary issue detected: Slice plus urgency usually means more steps than anybody wants to admit."
+      },
+      aflac: {
+        response: "Aflac in the input already tells me there are gonna be extra questions.",
+        concern: "Partner-specific complexity spike detected",
+        category: "Client reply fantasy",
+        diagnosis: "Primary issue detected: this idea is probably underestimating how many steps are still hiding in here."
+      },
+      sign: {
+        response: "Any plan that assumes they’ll sign quick is already asking for trouble.",
+        concern: "Close-rate confidence appears inflated",
+        category: "Premature confidence",
+        diagnosis: "Primary issue detected: revenue optimism showed up before proof did."
+      },
+      stupid: {
+        response: "At least somebody’s being honest about it.",
+        concern: "Self-identified bad-idea warning",
+        category: "Stupid-on-paper alert",
+        diagnosis: "Primary issue detected: even the person typing this knows it might be dumb."
+      },
+      rob: {
+        response: "This sounds like something Rob asks for and then everybody has to figure out later.",
+        concern: "Leadership urgency may create extra work",
+        category: "General avoidable chaos",
+        diagnosis: "Primary issue detected: decision velocity is outpacing the actual plan."
+      },
+      christine: {
+        response: "Christine’s gonna ask how this actually works, and honestly that’s fair.",
+        concern: "Execution details are not ready for review",
+        category: "Premature confidence",
+        diagnosis: "Primary issue detected: the idea is ahead of the explanation."
+      }
+    };
+
+    const diagnosisTemplates = [
+      "Primary issue detected: {category} mixed with more confidence than evidence.",
+      "Assessment summary: {concern}. Additional realism recommended before rollout.",
+      "System warning: current plan shows signs of {category} and probable extra work.",
+      "Evaluation result: {concern}. Confidence should be reduced before next review.",
+      "Internal finding: the idea may work, but it’s carrying way too much hope right now."
+    ];
+const decisionBands = [
+      { max: 22, label: 'Approved Against Expectations', color: 'rgba(118,246,179,0.12)', border: 'rgba(118,246,179,0.28)' },
+      { max: 44, label: 'Fine, I Guess', color: 'rgba(118,246,179,0.06)', border: 'rgba(118,246,179,0.18)' },
+      { max: 65, label: 'Still Questionable', color: 'rgba(255,209,102,0.08)', border: 'rgba(255,209,102,0.22)' },
+      { max: 84, label: 'Needs More Proof', color: 'rgba(255,209,102,0.12)', border: 'rgba(255,209,102,0.30)' },
+      { max: 100, label: 'Rejected Immediately', color: 'rgba(255,123,123,0.10)', border: 'rgba(255,123,123,0.26)' }
+    ];
+
+    const keywords = {
+      highRisk: ['easy', 'definitely', 'quick', 'simple', 'today', 'fast', 'immediately', 'obviously', 'guaranteed', 'no problem', 'asap', 'urgent'],
+      workRisk: ['launch', 'budget', 'client', 'posting', 'postings', 'accounts', 'respond', 'reply', 'finish', 'done', 'slice', 'aflac', 'sign'],
+      lowRisk: ['test', 'small', 'first', 'review', 'check', 'pilot', 'maybe', 'consider', 'slow', 'verify']
+    };
+
+    function pick(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function getDecision(score) {
+      return decisionBands.find(b => score <= b.max) || decisionBands[decisionBands.length - 1];
+    }
+
+    function scoreIdea(text, birthdayMode = false) {
+      const lower = text.toLowerCase();
+      let score = 34 + Math.floor(Math.random() * 22);
+
+      keywords.highRisk.forEach(word => { if (lower.includes(word)) score += 7; });
+      keywords.workRisk.forEach(word => { if (lower.includes(word)) score += 4; });
+      keywords.lowRisk.forEach(word => { if (lower.includes(word)) score -= 5; });
+
+      if (text.length < 28) score += 8;
+      if (text.length > 160) score += 4;
+      if (text.includes('!')) score += 6;
+      if (/\bshould\b/i.test(text)) score += 5;
+      if (/\bcan\b/i.test(text)) score += 3;
+      if (/\bdefinitely\b/i.test(text)) score += 8;
+      if (/\bprobably\b/i.test(text)) score += 4;
+      if (/\btest one small version first\b/i.test(lower)) score -= 18;
+
+      if (birthdayMode) score = Math.min(100, score + 6);
+      score = Math.max(8, Math.min(100, score));
+      return score;
+    }
+
+    async function animateProgress(birthdayMode = false) {
+      els.progressWrap.style.display = 'block';
+      els.progressFill.style.width = '0%';
+      els.progressPercent.textContent = '0%';
+      const progressLines = birthdayMode ? lines.birthdayProgress : lines.progress;
+      els.progressText.textContent = progressLines[0];
+      els.engineStatus.textContent = 'Engine Status: Running';
+      els.modelStatus.textContent = birthdayMode ? 'Complaint Model: Birthday Override' : 'Complaint Model: Stable';
+
+      const steps = [8, 21, 36, 52, 69, 86, 100];
+      for (let i = 0; i < steps.length; i++) {
+        els.progressFill.style.width = steps[i] + '%';
+        els.progressPercent.textContent = steps[i] + '%';
+        els.progressText.textContent = progressLines[Math.min(i, progressLines.length - 1)];
+        await new Promise(resolve => setTimeout(resolve, 260 + i * 45));
+      }
+      els.engineStatus.textContent = 'Engine Status: Analysis Complete';
+    }
+
+    function buildTriggeredResult(text) {
+      const lower = text.toLowerCase();
+      for (const key of Object.keys(triggerResponses)) {
+        if (lower.includes(key)) return triggerResponses[key];
+      }
+      return null;
+    }
+
+    function buildDiagnosis(concern, category, triggeredDiagnosis) {
+      if (triggeredDiagnosis) return triggeredDiagnosis;
+      return pick(diagnosisTemplates)
+        .replace('{concern}', concern.toLowerCase())
+        .replace('{category}', category.toLowerCase());
+    }
+
+    function getSeverity(score) {
+      if (score <= 22) return { label: 'Low Threat', color: 'rgba(118,246,179,0.08)', border: 'rgba(118,246,179,0.22)' };
+      if (score <= 44) return { label: 'Mild Concern', color: 'rgba(118,246,179,0.04)', border: 'rgba(118,246,179,0.16)' };
+      if (score <= 65) return { label: 'Escalating Problem', color: 'rgba(255,209,102,0.08)', border: 'rgba(255,209,102,0.24)' };
+      if (score <= 84) return { label: 'High Annoyance Risk', color: 'rgba(255,209,102,0.12)', border: 'rgba(255,209,102,0.30)' };
+      return { label: 'Full Mark Alert', color: 'rgba(255,123,123,0.10)', border: 'rgba(255,123,123,0.28)' };
+    }
+
+    function renderResult(text, birthdayMode = false) {
+      const score = scoreIdea(text, birthdayMode);
+      const decision = getDecision(score);
+      const severity = getSeverity(score);
+      const rareSensible = score <= 22;
+      const trigger = buildTriggeredResult(text);
+
+      let response = trigger?.response || pick(lines.responses);
+      let concern = trigger?.concern || pick(lines.concerns);
+      let category = trigger?.category || pick(lines.categories);
+      let energy = pick(lines.energy);
+      let action = pick(lines.actions);
+      let forecast = pick(lines.forecasts);
+      let notes = pick(lines.notes);
+
+      if (rareSensible) {
+        response = 'Annoyingly enough, this actually sounds reasonable.';
+        concern = 'Very few immediate issues detected';
+        category = 'Unexpectedly sensible planning';
+        energy = 'Mildly confused';
+        action = 'Proceed carefully. This almost makes too much sense.';
+        forecast = 'Low complaint probability with isolated disbelief';
+        notes = 'Rare event logged. Mark may not hate this.';
+      }
+
+      if (birthdayMode) {
+        response = pick(lines.birthdayResponses);
+        notes = "Birthday mode enabled. Mark is attempting to be slightly less negative today.";
+        action = rareSensible ? action : 'Because it’s your birthday, this gets reviewed with slightly less hostility.';
+      }
+
+      const diagnosis = buildDiagnosis(concern, category, trigger?.diagnosis);
+      const mood = score >= 85 ? 'Deeply unconvinced' : score >= 65 ? 'Openly skeptical' : score >= 40 ? 'Moderately skeptical' : 'Reluctantly calm';
+      const warning = score >= 75 ? 'Optimism above approved range' : score >= 45 ? 'Proceed with caution' : 'Concern level temporarily manageable';
+      const analysisId = 'MK-' + new Date().getFullYear() + '-' + String(Math.floor(1000 + Math.random() * 9000));
+
+      els.scoreValue.textContent = score + '%';
+      els.scoreSub.textContent = decision.label;
+      els.meterFill.style.width = score + '%';
+      els.markResponse.textContent = response;
+      els.primaryConcern.textContent = concern;
+      els.complaintCategory.textContent = category;
+      els.energyLevel.textContent = energy;
+      els.recommendation.textContent = action;
+      els.riskForecast.textContent = forecast;
+      els.systemNotes.textContent = notes;
+      els.decisionPill.textContent = decision.label;
+      els.decisionPill.style.background = decision.color;
+      els.decisionPill.style.borderColor = decision.border;
+
+      if (els.severityPill) {
+        els.severityPill.textContent = 'Severity: ' + severity.label;
+        els.severityPill.style.background = severity.color;
+        els.severityPill.style.borderColor = severity.border;
+      }
+
+      els.diagnosisSummary.textContent = diagnosis;
+      els.analysisId.textContent = 'Analysis ID: ' + analysisId;
+      els.engineStatus.textContent = 'Engine Status: Stable';
+      els.modelStatus.textContent = birthdayMode ? 'Complaint Model: Birthday Override' : 'Complaint Model: Stable';
+      els.moodReadout.textContent = mood;
+      els.warningReadout.textContent = warning;
+      els.easterEgg.style.display = rareSensible ? 'block' : 'none';
+
+      if (birthdayMode) {
+        launchConfetti();
+      }
+    }
+
+    async function runAnalysis(birthdayMode = false) {
+      const text = els.ideaInput.value.trim();
+      if (!text) {
+        els.ideaInput.focus();
+        return;
+      }
+      els.runBtn.disabled = true;
+      els.birthdayBtn.disabled = true;
+      els.copyBtn.disabled = true;
+      await animateProgress(birthdayMode);
+      renderResult(text, birthdayMode);
+      els.runBtn.disabled = false;
+      els.birthdayBtn.disabled = false;
+      els.copyBtn.disabled = false;
+    }
+
+    function copyAssessment() {
+      const summary = [
+        'The Mark Skepticism Filter™',
+        els.analysisId.textContent,
+        els.decisionPill.textContent + ' | ' + els.severityPill.textContent,
+        'Skepticism Score: ' + els.scoreValue.textContent,
+        'Diagnosis: ' + els.diagnosisSummary.textContent,
+        'Likely Mark Response: ' + els.markResponse.textContent,
+        'Primary Concern: ' + els.primaryConcern.textContent,
+        'Complaint Category: ' + els.complaintCategory.textContent,
+        'Energy Level: ' + els.energyLevel.textContent,
+        'Recommended Action: ' + els.recommendation.textContent,
+        'Risk Forecast: ' + els.riskForecast.textContent,
+        'Executive Notes: ' + els.systemNotes.textContent
+      ].join('\\n');
+
+      navigator.clipboard.writeText(summary).then(() => {
+        const original = els.copyBtn.textContent;
+        els.copyBtn.textContent = 'Assessment Copied';
+        setTimeout(() => els.copyBtn.textContent = original, 1400);
+      });
+    }
+
+    function resetAll() {
+      els.ideaInput.value = '';
+      els.progressWrap.style.display = 'none';
+      els.progressFill.style.width = '0%';
+      els.progressPercent.textContent = '0%';
+      els.scoreValue.textContent = '0%';
+      els.scoreSub.textContent = 'No analysis yet';
+      els.meterFill.style.width = '0%';
+      els.markResponse.textContent = 'Type an idea to begin analysis.';
+      els.primaryConcern.textContent = 'Pending';
+      els.complaintCategory.textContent = 'Pending';
+      els.energyLevel.textContent = 'Pending';
+      els.recommendation.textContent = 'Pending';
+      els.riskForecast.textContent = 'Pending';
+      els.systemNotes.textContent = 'Pending';
+      els.decisionPill.textContent = 'Awaiting input';
+      els.decisionPill.style.background = 'rgba(255,255,255,0.05)';
+      els.decisionPill.style.borderColor = 'rgba(255,255,255,0.1)';
+
+      if (els.severityPill) {
+        els.severityPill.textContent = 'Severity: Pending';
+        els.severityPill.style.background = 'rgba(255,255,255,0.04)';
+        els.severityPill.style.borderColor = 'rgba(255,255,255,0.1)';
+      }
+
+      els.diagnosisSummary.textContent = 'No active diagnosis. Waiting for a suspiciously confident idea.';
+      els.analysisId.textContent = 'Analysis ID: Pending';
+      els.engineStatus.textContent = 'Engine Status: Idle';
+      els.modelStatus.textContent = 'Complaint Model: Stable';
+      els.easterEgg.style.display = 'none';
+      els.moodReadout.textContent = 'Moderately skeptical';
+      els.warningReadout.textContent = 'Optimism above approved range';
+      els.copyBtn.textContent = "Copy Mark's Assessment";
+    }
+
+    function launchConfetti() {
+      const colors = ['#2a7fff', '#ffffff', '#76f6b3', '#ffd166'];
+      for (let i = 0; i < 42; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = (2.8 + Math.random() * 1.8) + 's';
+        piece.style.setProperty('--xShift', (Math.random() * 240 - 120) + 'px');
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 5000);
+      }
+    }
+
+    els.runBtn.addEventListener('click', () => runAnalysis(false));
+    els.birthdayBtn.addEventListener('click', () => runAnalysis(true));
+    els.resetBtn.addEventListener('click', resetAll);
+    els.copyBtn.addEventListener('click', copyAssessment);
+
+    document.querySelectorAll('.sample').forEach(btn => {
+      btn.addEventListener('click', () => {
+        els.ideaInput.value = btn.dataset.sample;
+        els.ideaInput.focus();
+      });
+    });
+
+    els.ideaInput.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+        runAnalysis(false);
+      }
+    });
+  </script>
+</body>
+</html>
